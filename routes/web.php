@@ -27,6 +27,7 @@ use App\Http\Controllers\Auth\PasswordController;
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
+    Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
 
     Route::controller(UserController::class)->prefix('user-management')->group(function () {
         Route::get('/', 'index')->name('user-management');
@@ -45,6 +46,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/', 'createOrUpdate')->name('donation.createOrUpdate');
         Route::delete('/{donation}', 'destroy')->name('donation.delete');
     });
+
+    Route::get('/analytics/pdf', [DashboardController::class, 'pdf'])->name('analytics.pdf');
 });
 
 

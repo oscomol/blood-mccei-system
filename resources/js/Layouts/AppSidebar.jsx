@@ -17,6 +17,7 @@ import {
     UsersRound,
     HeartHandshake,
     Settings,
+    BarChart3,
 } from "lucide-react";
 import { Link, usePage } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,12 @@ const navMain = [
         url: "donor-management",
         link: "donors",
         icon: HeartHandshake,
+    },
+    {
+        title: "Analytics and Reports",
+        url: "analytics",
+        link: "analytics",
+        icon: BarChart3,
     },
     {
         title: "User Management",
@@ -64,7 +71,11 @@ function AppSidebar({ title }) {
             {/* Header */}
             <SidebarHeader className="pt-4 pb-0">
                 <div className="flex items-center gap-3">
-                    <img src="/images/app_logo.png" alt="Logo" className="h-14 w-auto" />
+                    <img
+                        src="/images/app_logo.png"
+                        alt="Logo"
+                        className="h-14 w-auto"
+                    />
                     {/* <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-red-600 text-base font-bold text-white shadow-lg">
                         MC
                     </div> */}
@@ -174,7 +185,9 @@ function AppSidebar({ title }) {
                                 as="button"
                             >
                                 <LogOut className="size-5" strokeWidth={1.75} />
-                                <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+                                <span className="group-data-[collapsible=icon]:hidden">
+                                    Logout
+                                </span>
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -187,15 +200,3 @@ function AppSidebar({ title }) {
 }
 
 export default AppSidebar;
-
-//   ClipboardList,
-//   Droplets,
-//   HandHelping,
-//   BarChart3,// BarChart3,
-// Bell,
-// Settings,
-// { title: "Donation Records", url: "donation-records", link: "donations", icon: ClipboardList },
-// { title: "Blood Inventory", url: "admin.inventory", link: "inventory", icon: Droplets },
-// { title: "Blood Requests", url: "admin.requests", link: "requests", icon: HandHelping },
-//    { title: "Analytics & Reports", url: "admin.analytics", link: "analytics", icon: BarChart3 },
-//{ title: "Notifications", url: "admin.notifications", link: "notifications", icon: Bell },
