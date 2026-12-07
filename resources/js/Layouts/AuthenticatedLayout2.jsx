@@ -18,7 +18,13 @@ import AppSidebar from "./AppSidebar";
 import { toast } from "sonner";
 import { Toaster } from "@/Components/ui/sonner";
 
-const AuthenticatedLayout2 = ({ children, title, subtitle, actionButton, subtitle1ST }) => {
+const AuthenticatedLayout2 = ({
+    children,
+    title,
+    subtitle,
+    actionButton,
+    subtitle1ST,
+}) => {
     const { flash } = usePage().props;
 
     useEffect(() => {

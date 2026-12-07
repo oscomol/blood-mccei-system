@@ -46,6 +46,7 @@ const navMain = [
         url: "user-management",
         link: "users",
         icon: UsersRound,
+        adminOnly: true,
     },
     { title: "Settings", url: "settings", link: "settings", icon: Settings },
 ];
@@ -56,8 +57,13 @@ function AppSidebar({ title }) {
     const { props } = usePage();
 
     const user = props?.auth?.user;
+    const isAdmin = user?.role === "admin";
+    const visibleNav = navMain.filter((item) => !item.adminOnly || isAdmin);
+
     const name = user?.name || "Dr. Maria Santos";
-    const role = user?.role || "MCCEI Admin";
+    const role = user?.role
+        ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
+        : "MCCEI Admin";
     const initials = name
         .split(" ")
         .filter(Boolean)
@@ -105,7 +111,7 @@ function AppSidebar({ title }) {
             <SidebarContent className="px-3 py-3 group-data-[collapsible=icon]:px-2">
                 <SidebarGroup className="p-0">
                     <SidebarMenu className="gap-1">
-                        {navMain.map((item) => {
+                        {visibleNav.map((item) => {
                             const active = title === item.title;
                             const exists = route().has(item.url);
                             const Comp = exists ? Link : "a";

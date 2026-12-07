@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Middleware\EnsureUserIsAdmin;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,11 +30,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
 
-    Route::controller(UserController::class)->prefix('user-management')->group(function () {
-        Route::get('/', 'index')->name('user-management');
-        Route::post('/', 'createOrUpdate')->name('user.post');
-        Route::delete('/{user}', 'destroy')->name('user.delete');
-    });
+    Route::controller(UserController::class)
+        ->prefix('user-management')
+        ->middleware(EnsureUserIsAdmin::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('user-management');
+            Route::post('/', 'createOrUpdate')->name('user.post');
+            Route::delete('/{user}', 'destroy')->name('user.delete');
+        });
 
     Route::controller(DonorController::class)->prefix('donor-management')->group(function () {
         Route::get('/', 'index')->name('donor-management');
@@ -52,14 +56,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 Route::middleware('auth')->group(function () {
-     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
-                ->name('logout');
+        ->name('logout');
 });
 
 Route::middleware('guest')->group(function () {
@@ -67,4 +71,3 @@ Route::middleware('guest')->group(function () {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 });
-
