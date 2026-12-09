@@ -60,7 +60,7 @@ const DonationListTable = ({
     return (
          <Card className="rounded-2xl border-slate-200 shadow-sm">
                  <LoadingSpinner show={isFetching} />
-                <CardHeader className="border-b border-slate-100 px-4 pt-4 pb-2">
+                <CardHeader className="border-b border-slate-100 px-4 py-4">
                     <div className="flex items-center justify-between ">
                         <div>
                             <p className="text-base font-semibold text-slate-900">

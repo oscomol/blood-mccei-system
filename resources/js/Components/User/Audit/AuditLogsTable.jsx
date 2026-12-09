@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     Table,
     TableBody,
@@ -13,6 +13,7 @@ import DateRangeFilter from "../Shared/DateRangeFilter";
 import { router } from "@inertiajs/react";
 import { Button } from "@/Components/ui/button";
 import { Trash } from "lucide-react";
+import LoadingSpinner from "../Shared/LoadingSpinner";
 
 const thClass = "text-xs font-semibold uppercase tracking-wide text-slate-400";
 
@@ -22,19 +23,28 @@ function AuditLogsTable({
     onView,
     filters,
     deleteAll,
-    hasLogs
+    hasLogs,
 }) {
+    const [isFetching, setIsFetching] = useState(false);
+
     const applyFilter = (start, end) => {
         router.get(
             route("audit-logs"),
             { date_start: start, date_end: end },
-            { preserveState: true, preserveScroll: true, replace: true },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                replace: true,
+                onStart: () => setIsFetching(true),
+                onFinish: () => setIsFetching(false),
+            },
         );
     };
 
     return (
         <Card className="rounded-2xl border-slate-200 shadow-sm">
-            <CardHeader className="border-b border-slate-100 px-4 pt-4 pb-2">
+            <LoadingSpinner show={isFetching} />
+            <CardHeader className="border-b border-slate-100 px-4 py-4">
                 <div className="flex items-center justify-between ">
                     <p className="text-base font-semibold text-slate-900">
                         Activity Logs

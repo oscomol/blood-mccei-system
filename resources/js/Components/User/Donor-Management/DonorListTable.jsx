@@ -67,7 +67,7 @@ const DonorListTable = ({
     return (
         <Card className="rounded-2xl border-slate-200 shadow-sm">
             <LoadingSpinner show={isFetching} />
-            <CardHeader className="border-b border-slate-100 px-4 pt-4 pb-2">
+            <CardHeader className="border-b border-slate-100 px-4 py-4">
                 <div className="flex items-center justify-between gap-4 overflow-x-auto">
                     <div className="shrink-0">
                         <p className="text-base font-semibold text-slate-900 whitespace-nowrap">
