@@ -3,7 +3,7 @@ import { Button } from "@/Components/ui/button";
 import { Input } from "@/Components/ui/input";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { useForm } from '@inertiajs/react';
-import InputError from '../InputError';
+import InputError from '../../InputError';
 
 const LoginForm = ({showPassword, setShowPassword}) => {
     const { data, setData, post, processing, errors, reset } = useForm({

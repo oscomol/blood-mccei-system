@@ -8,7 +8,8 @@ import InputSearch from "@/Components/User/Shared/InputSearch";
 import { Head, router } from "@inertiajs/react";
 import ConfirmDeleteRecord from "@/Components/User/Donation-records/ConfirmDeleteRecord";
 
-const DonationRecords = ({ donors, donations, reports, donor_info }) => {
+const DonationRecords = ({ donors, donations, donor_info }) => {
+    console.log(donations)
     const [isOpen, setIsOpen] = useState(false);
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const [selectedDonation, setSelectedDonation] = useState(null);

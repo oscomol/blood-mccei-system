@@ -41,7 +41,7 @@ const Dashboard = ({ stats, monthlyDonation, bloodTypes, recentDonations }) => {
                 <Cards {...{stats}} />
                 <MonthlyDonation {...{monthlyDonation, bloodTypes}} />
                 {/* <BloodInventoryRequests /> */}
-                <RecentDonationsQuickActions {...{recentDonations, addDonor}} />
+                <RecentDonationsQuickActions {...{recentDonations}} />
             </div>
         </AuthenticatedLayout2>
     );

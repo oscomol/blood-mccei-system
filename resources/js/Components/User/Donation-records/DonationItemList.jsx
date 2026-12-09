@@ -12,14 +12,9 @@ const STATUS_BADGE = {
 const DonationItemList = ({ d, editRecord, confirmDeleteDonation }) => {
     return (
         <TableRow>
-            {/* <TableCell>
-                <p>{d.donor_name}</p>
+            <TableCell className="text-slate-600">
+                {d.displayId}
             </TableCell>
-            <TableCell>
-                <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-500">
-                    {d.blood_type}
-                </span>
-            </TableCell> */}
             <TableCell className="text-slate-600">
                 {d.donation_date_display}
             </TableCell>

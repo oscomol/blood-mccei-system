@@ -12,6 +12,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Controllers\AuditLogsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,10 +40,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/{user}', 'destroy')->name('user.delete');
         });
 
+    Route::controller(AuditLogsController::class)
+        ->prefix('audit-logs')
+        ->middleware(EnsureUserIsAdmin::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('audit-logs');
+            Route::delete('/all', 'deleteAll')->name('audit-logs.deleteAll');
+            Route::delete('/{auditLog}', 'destroy')->name('audit-logs.destroy');
+        });
+
     Route::controller(DonorController::class)->prefix('donor-management')->group(function () {
         Route::get('/', 'index')->name('donor-management');
         Route::post('/', 'createOrUpdate')->name('donor.store');
-        Route::delete('/{donor}', 'destroy')->name('donor.delete');
+        // Route::delete('/{donor}', 'destroy')->name('donor.delete');
     });
 
     Route::controller(DonationController::class)->prefix('donation-records')->group(function () {

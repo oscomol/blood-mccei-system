@@ -22,24 +22,6 @@ class DonationController extends Controller
 
         $donor_info = Donor::where('id', $donor_id)->first();
 
-        // $donations = Donation::with('donor:id,first_name,middle_name,last_name')
-        //     ->when($search, function ($query, $search) {
-        //         $query->where(function ($q) use ($search) {
-        //             $q->whereHas('donor', function ($d) use ($search) {
-        //                 $d->where('first_name', 'like', "%{$search}%")
-        //                     ->orWhere('middle_name', 'like', "%{$search}%")
-        //                     ->orWhere('last_name', 'like', "%{$search}%")
-        //                     ->orWhere('email', 'like', "%{$search}%")
-        //                     ->orWhereRaw(
-        //                         "CONCAT(first_name, ' ', last_name) LIKE ?",
-        //                         ["%{$search}%"]
-        //                     );
-        //             })
-        //                 ->orWhere('blood_type', 'like', "%{$search}%")
-        //                 ->orWhere('donation_status', 'like', "%{$search}%");
-        //         });
-        //     })
-
         $donations = Donation::with('donor:id,first_name,middle_name,last_name')
             ->when($search, function ($query, $search) {
                 $query->where('remarks', 'like', "%{$search}%");
@@ -58,6 +40,7 @@ class DonationController extends Controller
             ->withQueryString()
             ->through(fn($donation) => [
                 'id'                         => $donation->id,
+                'displayId'                  => $donation->display_id,
                 'donor_id'                   => $donation->donor_id,
                 'donor_name'                 => $donation->donor?->full_name,
                 'blood_type'                 => $donation->blood_type,
@@ -117,6 +100,7 @@ class DonationController extends Controller
                 ['id' => $validated['id'] ?? null],
                 collect($validated)->except('id')->toArray()
             );
+            
 
             $message = $request->id ? 'Donation updated successfully.' : 'Donation added successfully.';
 
@@ -173,6 +157,7 @@ class DonationController extends Controller
     {
         try {
             $donation->delete();
+            
 
             return redirect()->back()->with('success', 'Donation deleted succesfully');
         } catch (\Exception $e) {

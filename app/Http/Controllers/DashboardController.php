@@ -57,6 +57,7 @@ class DashboardController extends Controller
             ->map(fn($d) => [
                 'name'      => trim(($d->donor->first_name ?? '') . ' ' . ($d->donor->last_name ?? '')) ?: '-',
                 'id'        => 'DON' . str_pad($d->id, 3, '0', STR_PAD_LEFT),
+                'displayId' => $d->display_id,
                 'date'      => $d->donation_date->format('M d, Y'),
                 'bloodType' => $d->blood_type,
                 'status'    => $d->donation_status,
@@ -239,7 +240,6 @@ class DashboardController extends Controller
             ['label' => 'Deferred',         'value' => (int) $c->deferred, 'subLabel' => 'Temporarily deferred', 'color' => 'amber'],
         ];
 
-        // ---- Donation stat cards ----
         $d = Donation::selectRaw("
         COUNT(*) as total,
         COALESCE(SUM(donation_status = 'Completed'), 0) as completed,
@@ -257,7 +257,6 @@ class DashboardController extends Controller
             ['label' => 'Scheduled',       'value' => (int) $d->scheduled,  'subLabel' => 'This year', 'color' => 'slate'],
         ];
 
-        // ---- Blood types ----
         $counts = Donor::selectRaw('blood_type, COUNT(*) as count')
             ->groupBy('blood_type')->pluck('count', 'blood_type');
 
@@ -265,7 +264,6 @@ class DashboardController extends Controller
             ->map(fn($t) => ['type' => $t, 'count' => (int) ($counts[$t] ?? 0)])
             ->sortByDesc('count')->values();
 
-        // ---- Lifecycle ----
         $lifecycleCounts = Donor::selectRaw('lifecycle_status, COUNT(*) as count')
             ->groupBy('lifecycle_status')->pluck('count', 'lifecycle_status');
 
@@ -273,7 +271,6 @@ class DashboardController extends Controller
             ->map(fn($s) => ['status' => $s, 'count' => (int) ($lifecycleCounts[$s] ?? 0)])
             ->values();
 
-        // ---- Donation status ----
         $statusCounts = Donation::selectRaw('donation_status, COUNT(*) as count')
             ->groupBy('donation_status')->pluck('count', 'donation_status');
 
@@ -289,7 +286,6 @@ class DashboardController extends Controller
             ];
         })->values();
 
-        // ---- Monthly trend ----
         $start = now()->startOfMonth()->subMonths(11);
 
         $monthly = Donation::selectRaw("

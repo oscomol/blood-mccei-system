@@ -18,6 +18,7 @@ import {
     HeartHandshake,
     Settings,
     BarChart3,
+    ScrollText
 } from "lucide-react";
 import { Link, usePage } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
@@ -48,6 +49,7 @@ const navMain = [
         icon: UsersRound,
         adminOnly: true,
     },
+    { title: "Audit Logs", url: "audit-logs", link: "audit-logs", icon: ScrollText, adminOnly: true },
     { title: "Settings", url: "settings", link: "settings", icon: Settings },
 ];
 

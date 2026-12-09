@@ -63,6 +63,8 @@ export default function DonorInfoModal({
     setSelectedDonor,
     viewDonorRecords,
 }) {
+
+    console.log(donor)
     if (!donor) return null;
 
     return (
@@ -105,7 +107,7 @@ export default function DonorInfoModal({
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <Field label="Donor ID" value={`D00${donor.id}`} />
+                    <Field label="Donor ID" value={donor.display_id} />
                     <Field label="Sex" value={donor.sex} />
                     <Field
                         label="Date of birth"

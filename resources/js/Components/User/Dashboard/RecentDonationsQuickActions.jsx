@@ -1,15 +1,15 @@
 import React from "react";
 import { Card, CardContent, CardHeader } from "@/Components/ui/card";
-import {
-    Droplet,
-    BookOpen,
-    ClipboardList,
-    BarChart3,
-    Users2,
-} from "lucide-react";
+import { Droplet } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { router } from "@inertiajs/react";
-
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/Components/ui/table";
 
 const STATUS_BADGE = {
     Completed: "bg-emerald-100 text-emerald-700",
@@ -17,22 +17,8 @@ const STATUS_BADGE = {
     Scheduled: "bg-gray-100 text-gray-700",
 };
 
-const AVATAR_COLORS = [
-    "bg-blue-100 text-blue-700",
-    "bg-indigo-100 text-indigo-700",
-    "bg-sky-100 text-sky-700",
-    "bg-violet-100 text-violet-700",
-];
-
-function initialsOf(name) {
-    return name
-        .split(" ")
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join("")
-        .toUpperCase();
-}
+const thClass = "text-xs font-semibold uppercase tracking-wide text-slate-400";
+const tdClass = "py-3";
 
 function CardTitleRow({ icon: Icon, title, subtitle, action }) {
     return (
@@ -40,8 +26,12 @@ function CardTitleRow({ icon: Icon, title, subtitle, action }) {
             <div className="flex items-start gap-2.5">
                 <Icon className="mt-0.5 size-5 text-blue-600" />
                 <div>
-                    <p className="text-sm font-semibold text-slate-900">{title}</p>
-                    {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
+                    <p className="text-sm font-semibold text-slate-900">
+                        {title}
+                    </p>
+                    {subtitle && (
+                        <p className="text-xs text-slate-400">{subtitle}</p>
+                    )}
                 </div>
             </div>
             {action}
@@ -49,22 +39,9 @@ function CardTitleRow({ icon: Icon, title, subtitle, action }) {
     );
 }
 
-const RecentDonationsQuickActions = ({recentDonations, addDonor}) => {
-
-    const manageUser = () => router.visit(route("donor-management"));
-
-    const QUICK_ACTIONS = [
-    { label: "Add Donor", icon: Droplet, iconColor: "text-red-500", cb: addDonor },
-    { label: "Manage Users", icon: Users2, iconColor: "text-slate-700", cb: manageUser},
-    { label: "Record Donation", icon: ClipboardList, iconColor: "text-slate-600" },
-    { label: "View Reports", icon: BarChart3, iconColor: "text-indigo-600" }
-];
-
-    // { label: "Update Inventory", icon: Package, iconColor: "text-blue-600" },
-    // { label: "Review Requests", icon: FileText, iconColor: "text-amber-600", highlight: true },
-
+const RecentDonationsQuickActions = ({ recentDonations }) => {
     return (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div>
             {/* Recent Donations */}
             <Card className="rounded-2xl border-slate-200 shadow-sm lg:col-span-2">
                 <CardTitleRow
@@ -72,61 +49,67 @@ const RecentDonationsQuickActions = ({recentDonations, addDonor}) => {
                     title="Recent Donations"
                     subtitle="Latest recorded donations"
                 />
-                <CardContent className="divide-y divide-slate-100 p-0">
-                    {recentDonations.map((d, i) => (
-                        <div key={d.id} className="flex items-center justify-between px-5 py-4">
-                            <div className="flex items-center gap-3">
-                                <div
-                                    className={cn(
-                                        "flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                                        AVATAR_COLORS[i % AVATAR_COLORS.length]
-                                    )}
-                                >
-                                    {initialsOf(d.name)}
-                                </div>
-                                <div>
-                                    <p className="text-sm font-semibold text-slate-900">{d.name}</p>
-                                    <p className="mt-0.5 text-xs text-slate-400">
-                                        {d.id} &middot; {d.date}
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-500">
-                                    {d.bloodType}
-                                </span>
-                                <span
-                                    className={cn(
-                                        "rounded-full px-2.5 py-1 text-xs font-semibold",
-                                        STATUS_BADGE[d.status]
-                                    )}
-                                >
-                                    {d.status}
-                                </span>
-                            </div>
-                        </div>
-                    ))}
-                </CardContent>
-            </Card>
-
-            {/* Quick Actions */}
-            <Card className="rounded-2xl border-slate-200 shadow-sm">
-                <CardTitleRow icon={BookOpen} title="Quick Actions" />
-                <CardContent className="flex flex-col gap-2.5 p-5">
-                    {QUICK_ACTIONS.map((action) => (
-                        <button
-                            onClick={action.cb}
-                            key={action.label}
-                            type="button"
-                            className={cn(
-                                "flex items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50",
-                                action.highlight ? "border-amber-200 bg-amber-50/40" : "border-slate-200"
-                            )}
-                        >
-                            <action.icon className={cn("size-4", action.iconColor)} />
-                            {action.label}
-                        </button>
-                    ))}
+                <CardContent className="p-0">
+                    <Table>
+                        <TableHeader>
+                            <TableRow className="hover:bg-transparent">
+                                <TableHead className={thClass}>ID</TableHead>
+                                <TableHead className={thClass}>Donor</TableHead>
+                                <TableHead className={thClass}>Date</TableHead>
+                                <TableHead className={thClass}>
+                                    Blood Type
+                                </TableHead>
+                                <TableHead className={thClass}>
+                                    Remarks
+                                </TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {recentDonations.map((d) => (
+                                <TableRow key={d.id}>
+                                    <TableCell
+                                        className={cn(
+                                            tdClass,
+                                            "text-slate-600",
+                                        )}
+                                    >
+                                        {d.displayId}
+                                    </TableCell>
+                                    <TableCell
+                                        className={cn(
+                                            tdClass,
+                                            "text-slate-600",
+                                        )}
+                                    >
+                                        {d.name}
+                                    </TableCell>
+                                    <TableCell
+                                        className={cn(
+                                            tdClass,
+                                            "text-slate-600",
+                                        )}
+                                    >
+                                        {d.date}
+                                    </TableCell>
+                                    <TableCell className={tdClass}>
+                                        <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-500">
+                                            {d.bloodType}
+                                        </span>
+                                    </TableCell>
+                                    <TableCell className={tdClass}>
+                                        <span
+                                            className={cn(
+                                                "rounded-full px-2.5 py-1 text-xs font-semibold",
+                                                STATUS_BADGE[d.status],
+                                            )}
+                                        >
+                                            {d.status}
+                                        </span>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
         </div>

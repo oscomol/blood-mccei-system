@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Head } from "@inertiajs/react";
 import { Heart } from "lucide-react";
-import LoginForm from "@/Components/Auth/LoginForm";
+import LoginForm from "@/Components/User/Auth/LoginForm";
 
 const stats = [
     { value: "145", label: "Registered Donors" },

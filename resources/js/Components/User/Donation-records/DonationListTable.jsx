@@ -122,6 +122,9 @@ const DonationListTable = ({
                                 Blood Type
                             </TableHead> */}
                                 <TableHead className={thClass}>
+                                    ID
+                                </TableHead>
+                                  <TableHead className={thClass}>
                                     Donation Date
                                 </TableHead>
                                 <TableHead className={thClass}>

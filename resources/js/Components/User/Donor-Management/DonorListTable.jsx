@@ -44,7 +44,6 @@ const LIFECYCLE = ["All Lifecycle", "New", "Active", "Inactive", "Deferred"];
 const DonorListTable = ({
     donors,
     editDonor,
-    deleteDonor,
     bloodType,
     setBloodType,
     eligibiltyType,
@@ -169,7 +168,7 @@ const DonorListTable = ({
                                 key={d.id}
                                 d={d}
                                 editDonor={editDonor}
-                                deleteDonor={deleteDonor}
+                                // deleteDonor={deleteDonor}
                                 showDonorInfo={showDonorInfo}
                             />
                         ))}

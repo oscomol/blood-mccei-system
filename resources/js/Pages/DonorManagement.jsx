@@ -18,7 +18,7 @@ const DonorManagement = ({ donors }) => {
     const [selectedDonor, setSelectedDonor] = useState(null);
 
     const [isOpen, setIsOpen] = useState(false);
-    const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+    // const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
 
     const [search, setSearch] = useState("");
@@ -60,29 +60,29 @@ const DonorManagement = ({ donors }) => {
 
     const addDonor = () => {
         setSelectedDonor(null);
-        setIsConfirmOpen(false);
+        // setIsConfirmOpen(false);
         setIsInfoModalOpen(false);
         setIsOpen(true);
     };
 
     const editDonor = (donor) => {
         setSelectedDonor(donor);
-        setIsConfirmOpen(false);
+        // setIsConfirmOpen(false);
         setIsInfoModalOpen(false);
         setIsOpen(true);
     };
 
-    const deleteDonor = (donor) => {
-        setSelectedDonor(donor);
-        setIsOpen(false);
-        setIsInfoModalOpen(false);
-        setIsConfirmOpen(true);
-    };
+    // const deleteDonor = (donor) => {
+    //     setSelectedDonor(donor);
+    //     setIsOpen(false);
+    //     setIsInfoModalOpen(false);
+    //     setIsConfirmOpen(true);
+    // };
 
     const showDonorInfo = (donor) => {
         setSelectedDonor(donor);
         setIsOpen(false);
-        setIsConfirmOpen(false);
+        // setIsConfirmOpen(false);
         setIsInfoModalOpen(true);
     };
 
@@ -138,7 +138,7 @@ const DonorManagement = ({ donors }) => {
                     {...{
                         donors,
                         editDonor,
-                        deleteDonor,
+                        // deleteDonor,
                         bloodType,
                         setBloodType,
                         eligibiltyType,
@@ -162,14 +162,14 @@ const DonorManagement = ({ donors }) => {
                     viewDonorRecords: viewDonorRecords,
                 }}
             />
-            <ConfirmDeleteDonor
+            {/* <ConfirmDeleteDonor
                 {...{
                     selectedDonor,
                     setSelectedDonor,
                     isConfirmOpen,
                     setIsConfirmOpen,
                 }}
-            />
+            /> */}
         </>
     );
 };

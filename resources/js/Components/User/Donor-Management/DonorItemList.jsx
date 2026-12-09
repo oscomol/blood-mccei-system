@@ -19,7 +19,7 @@ const LIFECYCLE_BADGE = {
 };
 
 
-const DonorItemList = ({ d, editDonor, deleteDonor, showDonorInfo }) => {
+const DonorItemList = ({ d, editDonor, showDonorInfo }) => {
     return (
         <TableRow>
             <TableCell>
@@ -27,8 +27,8 @@ const DonorItemList = ({ d, editDonor, deleteDonor, showDonorInfo }) => {
             </TableCell>
             <TableCell className="text-slate-600">{d.email}</TableCell>
             <TableCell className="text-slate-600">{d.contact_number}</TableCell>
-            <TableCell className="text-slate-600">{d.donations_count}</TableCell>
-            <TableCell>
+            <TableCell className="text-slate-600 text-center">{d.donations_count}</TableCell>
+            <TableCell className="text-center">
                 <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-500">
                     {d.blood_type}
                 </span>
@@ -64,12 +64,12 @@ const DonorItemList = ({ d, editDonor, deleteDonor, showDonorInfo }) => {
                         onBtnClick={() => editDonor(d)}
                         isDisabled={false}
                     />
-                    <ButtonIcon
+                    {/* <ButtonIcon
                         Icon={<Trash />}
                         clr="red"
                         onBtnClick={() => deleteDonor(d)}
                         isDisabled={false}
-                    />
+                    /> */}
                     <ButtonIcon
                         Icon={<Eye />}
                         onBtnClick={() => showDonorInfo(d)}

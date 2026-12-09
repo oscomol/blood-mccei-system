@@ -1,5 +1,5 @@
-import DonationAnalytics from "@/Components/Analytics/DonationAnalytics";
-import DonorAnalytics from "@/Components/Analytics/DonorAnalytics";
+import DonationAnalytics from "@/Components/User/Analytics/DonationAnalytics";
+import DonorAnalytics from "@/Components/User/Analytics/DonorAnalytics";
 import { Button } from "@/Components/ui/button";
 import AuthenticatedLayout2 from "@/Layouts/AuthenticatedLayout2";
 import { Head } from "@inertiajs/react";
@@ -26,7 +26,7 @@ function Analytics({
                     >
                         <a href={route("analytics.pdf")}>
                             <Printer />
-                            Export
+                            Print
                         </a>
                     </Button>
                 </div>
